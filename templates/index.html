@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ShopTech Homepage</title>
+        <link rel="stylesheet" href="{{ url_for('static',
+        filename='styles.css') }}">
+    </head>
+    <body>
+        <h1>Full Stack Web App Including a Wishlist, Shopping Cart, and Accounts</h1>
+
+        <p>This page connects HTML, CSS, JavaScript, and Flask.</p>
+            <button id = "showOrHide" onclick="showMessage()">Click Me</button>
+        <p id="msg"></p>
+        {% if username %}
+            <p>Welcome, {{ username }}!</p>
+        {% endif %}
+        <script src="{{ url_for('static', filename='script.js') }}">
+        </script>
+    </body>
+</html>
