@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Items</title>
+        <link rel="stylesheet" href="{{ url_for('static',
+        filename='styles.css') }}">
+    </head>
+    <body>
+        <header class="header">
+            <h1>Items</h1>
+        </header>
+        <nav class="nav">
+            <a href="/">ShopTech Home</a>
+            <a href="shoppingcart">Shopping Cart</a>
+            <a href="wishlist">Wishlist</a>
+            <a href="items">Items</a>
+        </nav>
+        <main class="content">
+        <div id = "itemsAvailable" class="container">
+            <form action="/addToCart" method="post">
+                    <label for="iPhone 16 - $999.99">iPhone 16 - $999.99</label>
+                    <input type="number" min="0" required value="0" name="iPhone 16 - $999.99" id="iPhone 16 - $999.99">
+
+                    <label for="Desktop Computer - $1499.99">Desktop Computer - $1499.99</label>
+                    <input type="number" min="0" required value="0" name="Desktop Computer - $1499.99" id="Desktop Computer - $1499.99">
+
+                    <label for="Laptop - $1299.99">Laptop - $1299.99</label>
+                    <input type="number" min="0" required value="0" name="Laptop - $1299.99" id=":Laptop - $1299.99">
+
+                    <label for="USB C Cable + Brick - $25.99">USB C Cable + Brick - $25.99</label>
+                    <input type="number" min="0" required value="0" name="USB C Cable + Brick - $25.99" id="USB C Cable + Brick - $25.99">
+
+                    <label for="Wireless Mouse - $59.99">Wireless Mouse - $59.99</label>
+                    <input type="number" min="0" required value="0" name="Wireless Mouse - $59.99" id="Wireless Mouse - $59.99">
+
+                    <label for="Wireless Keyboard - $109.99">Wireless Keyboard - $109.99</label>
+                    <input type="number" min="0" required value="0" name="Wireless Keyboard - $109.99" id="Wireless Keyboard - $109.99">
+
+                    <input type="submit" value="Add Items To Cart">
+                </form>
+        </div>
+        </main>
+        <footer class="footer">
+            <p>© 2026 Shopping Cart</p>
+        </footer>
+        <script src="{{ url_for('static', filename='script.js') }}">
+        </script>
+    </body>
+</html>

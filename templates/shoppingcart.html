@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Shopping Cart</title>
+        <link rel="stylesheet" href="{{ url_for('static',
+        filename='styles.css') }}">
+    </head>
+    <body>
+        <header class="header">
+            <h1>Shopping Cart</h1>
+        </header>
+        <nav class="nav">
+            <a href="/">ShopTech Home</a>
+            <a href="shoppingcart">Shopping Cart</a>
+            <a href="wishlist">Wishlist</a>
+            <a href="items">Items</a>
+        </nav>
+        <main class="content">
+        <div class="container">
+            {% if cartItems %}
+                {% for item in cartItems %}
+                    <div>Item: {{ item.product }}, Number: {{ item.number }}</div>
+                {% endfor %}
+            {% else %}
+                <p>Your shopping cart is empty.</p>
+            {% endif %}
+        </div>
+        </main>
+        <footer class="footer">
+            <p>© 2026 Shopping Cart</p>
+        </footer>
+        <script src="{{ url_for('static', filename='script.js') }}">
+        </script>
+    </body>
+</html>

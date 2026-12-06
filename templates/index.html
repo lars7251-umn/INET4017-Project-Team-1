@@ -1,19 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>ShopTech Homepage</title>
+        <title>ShopTech Home</title>
         <link rel="stylesheet" href="{{ url_for('static',
         filename='styles.css') }}">
     </head>
     <body>
-        <h1>Full Stack Web App Including a Wishlist, Shopping Cart, and Accounts</h1>
-
-        <p>This page connects HTML, CSS, JavaScript, and Flask.</p>
-            <button id = "showOrHide" onclick="showMessage()">Click Me</button>
-        <p id="msg"></p>
-        {% if username %}
-            <p>Welcome, {{ username }}!</p>
-        {% endif %}
+        <header class="header">
+            <h1>ShopTech</h1>
+        </header>
+        <nav class="nav">
+            <a href="/">ShopTech Home</a>
+            <a href="shoppingcart">Shopping Cart</a>
+            <a href="wishlist">Wishlist</a>
+            <a href="items">Items</a>
+        </nav>
+        <div class="container">
+            <main class="content">
+                <h2 id="greetingH" aria-live="polite">Welcome to the Home Page!</h2>
+                <label for="greeting">Enter your name: </label>
+                <input type="text" id="greeting" name="greeting">
+                <p>This website is all about Jackson and his projects.</p>
+                <p>The website contains three different pages: The Home Page, the About Page, and the Projects page. Each contains differnent information so feel free to browse</p>
+            </main>
+        </div>
+        <footer class="footer">
+            <p>© 2026 Shopping Cart</p>
+        </footer>
         <script src="{{ url_for('static', filename='script.js') }}">
         </script>
     </body>
