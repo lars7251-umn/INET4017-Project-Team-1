@@ -11,15 +11,31 @@
         </header>
         <nav class="nav">
             <a href="/">ShopTech Home</a>
-            <a href="shoppingcart">Shopping Cart</a>
-            <a href="wishlist">Wishlist</a>
-            <a href="items">Items</a>
+            <a href="/shoppingcart">Shopping Cart</a>
+            <a href="/wishlist">Wishlist</a>
+            <a href="/items">Items</a>
         </nav>
         <main class="content">
-        <div class="container">
+        <div id="shoppingCart" class="container">
             {% if cartItems %}
                 {% for item in cartItems %}
-                    <div>Item: {{ item.product }}, Number: {{ item.number }}</div>
+                    {% if item.number > 0 %}
+                        <div class="shoppingItems">
+                            <div class = "shoppingItems"> <h2>Item: {{ item.product }}, Price: {{ item.price }}, Number: {{ item.number }}</h2></div>
+                            <div class="buttons">
+                                <form action="/addQuantity/{{ item.product }}/cartItems" method="POST">
+                                    <input type="submit" value="+">
+                                </form>
+                                <form action="/removeQuantity/{{ item.product }}/cartItems" method="POST">
+                                    <input type="submit" value="-">
+                                </form>
+                                <form action="/removeAll/{{ item.product }}/cartItems" method="POST">
+                                    <input type="submit" value="🗑️">
+                                </form>
+                            </div>
+                        </div>
+                    
+                    {% endif %}
                 {% endfor %}
             {% else %}
                 <p>Your shopping cart is empty.</p>
