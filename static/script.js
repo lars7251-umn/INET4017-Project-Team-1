@@ -19,4 +19,21 @@ function editFormAction() {
         });
     }
 }
+
+function customGreeting() {
+    let header = document.getElementById("greetingH");
+    let input = document.getElementById("greeting");
+    if (input) {
+        input.addEventListener("input", function() {
+            let curVal = input.value;
+            if (curVal.trim() === "") {
+                header.textContent = "Welcome to the Home Page!";
+            }
+            else {
+                header.textContent = "Welcome to the Home Page, " + curVal.trim() + "!";
+            }
+        });
+    }
+}
 editFormAction();
+customGreeting();
