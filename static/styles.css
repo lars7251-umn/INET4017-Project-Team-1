@@ -59,7 +59,7 @@ body {
     flex-direction:column;
     text-align: center;
 }
-.shoppingItems {
+.shoppingItems, .emptyMessage {
     margin: auto auto;
     width: 50%;
     background-color: #f4f4f4;

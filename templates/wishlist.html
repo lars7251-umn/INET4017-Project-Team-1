@@ -17,28 +17,27 @@
         </nav>
         <main class="content">
             <div id = "wishlist" class="container">
-                {% if wishlistItems %}
-                {% for item in wishlistItems %}
-                    {% if item.number > 0 %}
-                        <div class="shoppingItems">
-                            <div class = "shoppingItems"> <h2>Item: {{ item.product }}, Price: {{ item.price }}, Number: {{ item.number }}</h2></div>
-                            <div class="buttons">
-                                <form action="/addQuantity/{{ item.product }}/wishlistItems" method="POST">
-                                    <input type="submit" value="+">
-                                </form>
-                                <form action="/removeQuantity/{{ item.product }}/wishlistItems" method="POST">
-                                    <input type="submit" value="-">
-                                </form>
-                                <form action="/removeAll/{{ item.product }}/wishlistItems" method="POST">
-                                    <input type="submit" value="🗑️">
-                                </form>
+                {% if active %}
+                    {% for item in wishlistItems %}
+                        {% if item.number > 0 %}
+                            <div class="shoppingItems">
+                                <div class = "shoppingItems"> <h2>Item: {{ item.product }}, Price: {{ item.price }}, Number: {{ item.number }}</h2></div>
+                                <div class="buttons">
+                                    <form action="/addQuantity/{{ item.product }}/wishlistItems" method="POST">
+                                        <input type="submit" value="+">
+                                    </form>
+                                    <form action="/removeQuantity/{{ item.product }}/wishlistItems" method="POST">
+                                        <input type="submit" value="-">
+                                    </form>
+                                    <form action="/removeAll/{{ item.product }}/wishlistItems" method="POST">
+                                        <input type="submit" value="🗑️">
+                                    </form>
+                                </div>
                             </div>
-                        </div>
-                    
-                    {% endif %}
-                {% endfor %}
+                        {% endif %}
+                    {% endfor %}
                 {% else %}
-                    <p>Your wishlist is empty.</p>
+                    <div class="emptyMessage"><p>Your wishlist is empty.</p></div>
                 {% endif %}
             </div>
         </main>

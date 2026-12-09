@@ -17,7 +17,7 @@
         </nav>
         <main class="content">
         <div id="shoppingCart" class="container">
-            {% if cartItems %}
+            {% if active %}
                 {% for item in cartItems %}
                     {% if item.number > 0 %}
                         <div class="shoppingItems">
@@ -38,7 +38,7 @@
                     {% endif %}
                 {% endfor %}
             {% else %}
-                <p>Your shopping cart is empty.</p>
+                <div class="emptyMessage"><p>Your shopping cart is empty.</p></div>
             {% endif %}
         </div>
         </main>
