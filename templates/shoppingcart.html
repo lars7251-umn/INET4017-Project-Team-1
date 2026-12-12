@@ -21,22 +21,23 @@
                 {% for item in cartItems %}
                     {% if item.number > 0 %}
                         <div class="shoppingItems">
-                            <div class = "shoppingItems"> <h2>Item: {{ item.product }}, Price: {{ item.price }}, Number: {{ item.number }}</h2></div>
+                            <div class = "shoppingItems"> <h2>{{ item.product }}</h2> <p>{{ item.number }} @ ${{ item.price }} = ${{ (item.number * item.price) | round(2) }}</p></div>
                             <div class="buttons">
                                 <form action="/addQuantity/{{ item.product }}/cartItems" method="POST">
-                                    <input type="submit" value="+">
+                                    <input class="formButtons" type="submit" value="Add Quantity">
                                 </form>
                                 <form action="/removeQuantity/{{ item.product }}/cartItems" method="POST">
-                                    <input type="submit" value="-">
+                                    <input class="formButtons" type="submit" value="Remove Quantity">
                                 </form>
                                 <form action="/removeAll/{{ item.product }}/cartItems" method="POST">
-                                    <input type="submit" value="🗑️">
+                                    <input class="formButtons" type="submit" value="Remove All">
                                 </form>
                             </div>
                         </div>
                     
                     {% endif %}
                 {% endfor %}
+                <div class="shoppingItems"><p>Your total is ${{ total | round(2) }}</p></div>
             {% else %}
                 <div class="emptyMessage"><p>Your shopping cart is empty.</p></div>
             {% endif %}

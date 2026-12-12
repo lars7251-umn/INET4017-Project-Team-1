@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, url_for, redirect
 
 app = Flask(__name__)
 class Item:
@@ -17,6 +17,13 @@ def isListActive(list):
             return True
     return False
 
+def getTotal(list):
+    total = 0
+    for item in list:
+        if item.number > 0:
+            total += (item.number * item.price)
+    return total
+
 itemsList.append(Item("iPhone 16", 999.99, 0))
 itemsList.append(Item("Desktop Computer", 1499.99, 0))
 itemsList.append(Item("Laptop", 1299.99, 0))
@@ -24,19 +31,24 @@ itemsList.append(Item("USB C Cable + Brick", 25.99, 0))
 itemsList.append(Item("Wireless Mouse", 59.99, 0))
 itemsList.append(Item("Wireless Keyboard", 109.99, 0))
 
-cartItems.append(Item("iPhone 16", 999.99, 0))
-cartItems.append(Item("Desktop Computer", 1499.99, 0))
-cartItems.append(Item("Laptop", 1299.99, 0))
-cartItems.append(Item("USB C Cable + Brick", 25.99, 0))
-cartItems.append(Item("Wireless Mouse", 59.99, 0))
-cartItems.append(Item("Wireless Keyboard", 109.99, 0))
 
-wishlistItems.append(Item("iPhone 16", 999.99, 0))
-wishlistItems.append(Item("Desktop Computer", 1499.99, 0))
-wishlistItems.append(Item("Laptop", 1299.99, 0))
-wishlistItems.append(Item("USB C Cable + Brick", 25.99, 0))
-wishlistItems.append(Item("Wireless Mouse", 59.99, 0))
-wishlistItems.append(Item("Wireless Keyboard", 109.99, 0))
+for item in itemsList:
+    cartItems.append(Item(item.product, item.price, item.number))
+    wishlistItems.append(Item(item.product, item.price, item.number))
+
+# cartItems.append(Item("iPhone 16", 999.99, 0))
+# cartItems.append(Item("Desktop Computer", 1499.99, 0))
+# cartItems.append(Item("Laptop", 1299.99, 0))
+# cartItems.append(Item("USB C Cable + Brick", 25.99, 0))
+# cartItems.append(Item("Wireless Mouse", 59.99, 0))
+# cartItems.append(Item("Wireless Keyboard", 109.99, 0))
+
+# wishlistItems.append(Item("iPhone 16", 999.99, 0))
+# wishlistItems.append(Item("Desktop Computer", 1499.99, 0))
+# wishlistItems.append(Item("Laptop", 1299.99, 0))
+# wishlistItems.append(Item("USB C Cable + Brick", 25.99, 0))
+# wishlistItems.append(Item("Wireless Mouse", 59.99, 0))
+# wishlistItems.append(Item("Wireless Keyboard", 109.99, 0))
 
 @app.route("/")
 def home():
@@ -48,11 +60,11 @@ def items():
 
 @app.route("/shoppingcart")
 def shoppingcart():
-    return render_template("shoppingcart.html", cartItems=cartItems, active = isListActive(cartItems))
+    return render_template("shoppingcart.html", cartItems=cartItems, active = isListActive(cartItems), total=getTotal(cartItems))
 
 @app.route("/wishlist")
 def wishlist():
-    return render_template("wishlist.html", wishlistItems=wishlistItems, active = isListActive(wishlistItems))
+    return render_template("wishlist.html", wishlistItems=wishlistItems, active = isListActive(wishlistItems), total=getTotal(wishlistItems))
 
 @app.route("/addToCart", methods=["POST"])
 def addToCart():
@@ -62,7 +74,7 @@ def addToCart():
                 if item.product == key:
                     item.number += int(value)
 
-    return render_template("shoppingcart.html", cartItems=cartItems, active = isListActive(cartItems))
+    return redirect(url_for('shoppingcart'))
 
 @app.route("/addToWishlist", methods=["POST"])
 def addToWishlist():
@@ -71,7 +83,7 @@ def addToWishlist():
             for item in wishlistItems:
                 if item.product == key:
                     item.number += int(value)
-    return render_template("wishlist.html", wishlistItems=wishlistItems, active = isListActive(wishlistItems))
+    return redirect(url_for('wishlist'))
 
 @app.route("/addQuantity/<product>/<list>", methods=["POST"])
 def addQuantity(product, list):
@@ -79,12 +91,12 @@ def addQuantity(product, list):
         for item in cartItems:
             if item.product == product:
                 item.number += 1
-        return render_template("shoppingcart.html", cartItems = cartItems, active = isListActive(cartItems))
+        return redirect(url_for('shoppingcart'))
     else:
         for item in wishlistItems:
             if item.product == product:
                 item.number += 1
-        return render_template("wishlist.html", wishlistItems = wishlistItems, active = isListActive(wishlistItems))
+        return redirect(url_for('wishlist'))
 
 @app.route("/removeQuantity/<product>/<list>", methods=["POST"])
 def removeQuantity(product, list):
@@ -93,13 +105,13 @@ def removeQuantity(product, list):
             if item.product == product:
                 if item.number > 0:
                     item.number -= 1
-        return render_template("shoppingcart.html", cartItems = cartItems, active = isListActive(cartItems))
+        return redirect(url_for('shoppingcart'))
     else:
         for item in wishlistItems:
             if item.product == product:
                 if item.number > 0:
                     item.number -= 1
-        return render_template("wishlist.html", wishlistItems = wishlistItems, active = isListActive(wishlistItems))
+        return redirect(url_for('wishlist'))
 
 @app.route("/removeAll/<product>/<list>", methods=["POST"])
 def removeAll(product, list):
@@ -107,16 +119,12 @@ def removeAll(product, list):
         for item in cartItems:
             if item.product == product:
                 item.number = 0
-        return render_template("shoppingcart.html", cartItems = cartItems, active = isListActive(cartItems))
+        return redirect(url_for('shoppingcart'))
     else:
         for item in wishlistItems:
             if item.product == product:
                 item.number = 0
-        return render_template("wishlist.html", wishlistItems = wishlistItems, active = isListActive(wishlistItems))
-
-
-
-
+        redirect(url_for('wishlist'))
 
 if __name__ == "__main__":
     app.run(debug=True)

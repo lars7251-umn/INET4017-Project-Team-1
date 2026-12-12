@@ -111,3 +111,10 @@ input, select{
 strong{
     color: #0080f0;
 }
+.formButtons{
+    margin: 10px;
+    border-radius: 5px;
+    color: black;
+    background-color: rgb(0, 125, 255, 0.5);
+    border: none;
+}
