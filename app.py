@@ -36,20 +36,6 @@ for item in itemsList:
     cartItems.append(Item(item.product, item.price, item.number))
     wishlistItems.append(Item(item.product, item.price, item.number))
 
-# cartItems.append(Item("iPhone 16", 999.99, 0))
-# cartItems.append(Item("Desktop Computer", 1499.99, 0))
-# cartItems.append(Item("Laptop", 1299.99, 0))
-# cartItems.append(Item("USB C Cable + Brick", 25.99, 0))
-# cartItems.append(Item("Wireless Mouse", 59.99, 0))
-# cartItems.append(Item("Wireless Keyboard", 109.99, 0))
-
-# wishlistItems.append(Item("iPhone 16", 999.99, 0))
-# wishlistItems.append(Item("Desktop Computer", 1499.99, 0))
-# wishlistItems.append(Item("Laptop", 1299.99, 0))
-# wishlistItems.append(Item("USB C Cable + Brick", 25.99, 0))
-# wishlistItems.append(Item("Wireless Mouse", 59.99, 0))
-# wishlistItems.append(Item("Wireless Keyboard", 109.99, 0))
-
 @app.route("/")
 def home():
     return render_template("index.html")
