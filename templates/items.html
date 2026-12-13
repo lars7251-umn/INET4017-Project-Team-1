@@ -17,7 +17,7 @@
         </nav>
         <main class="content">
         <div id = "itemsAvailable" class="container">
-            <h2 id="formHeader">Add Items to Your Cart</h2>
+            <h2 id="formHeader" aira-live="polite">Add Items to Your Cart</h2>
             <div>
                 <label for="cartOrWishlist">Choose whether to add to wishlist or cart:</label>
                 <br>
@@ -39,7 +39,7 @@
                     {% endfor %}
                 {% endif %}
 
-                <input id="addToCart" type="submit" value="Add Items To Cart">
+                <input id="addToCart" type="submit" value="Add Items To Cart" aria-live="polite">
             </form>
         </div>
         </main>
