@@ -36,9 +36,16 @@
                             </div>
                         {% endif %}
                     {% endfor %}
-                    <div class="shoppingItems"><p aria-live="polite">Your total is ${{ total | round(2) }}</p></div>
+                    <div class="shoppingItems">
+                        <p aria-live="polite">Your total is ${{ total | round(2) }}</p>
+                        <form action="/addToCartFromWishlist" method="POST">
+                            <input class="formButtons" type="submit" value="Move Items to Cart">
+                        </form>
+                    </div>
                 {% else %}
-                    <div class="emptyMessage"><p>Your wishlist is empty.</p></div>
+                    <div class="emptyMessage">
+                        <p>Your wishlist is empty.</p>
+                    </div>
                 {% endif %}
             </div>
         </main>

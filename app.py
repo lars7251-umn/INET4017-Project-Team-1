@@ -110,7 +110,15 @@ def removeAll(product, list):
         for item in wishlistItems:
             if item.product == product:
                 item.number = 0
-        redirect(url_for('wishlist'))
+        return redirect(url_for('wishlist'))
+
+@app.route("/addToCartFromWishlist", methods=["POST"])
+def addToCartFromWishlist():
+    for i in range(len(wishlistItems)):
+        if wishlistItems[i].product == cartItems[i].product:
+            cartItems[i].number += wishlistItems[i].number
+            wishlistItems[i].number = 0
+    return redirect(url_for("shoppingcart"))
 
 if __name__ == "__main__":
     app.run(debug=True)
